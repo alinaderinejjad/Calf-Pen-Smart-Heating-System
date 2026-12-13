@@ -1,0 +1,132 @@
+Calf Pen Smart Heating System
+Prototype corrections for the next hardware revision
+===================================================
+
+Source   Hardware/Sheet1.SchDoc at commit 032f345
+Related  Documentation/Circuit-Review.md and Documentation/Design-Rules.md
+
+All items are open. Original observations appear verbatim, including spelling.
+The review steps are suggestions. No component change has been approved or
+tested. Keep the board unpowered pending a qualified electrical safety review.
+
+When closing an item, record the revision, commit and verification evidence.
+The Altium label IDs below refer to the original sheet.
+
+PROTOTYPE ANNOTATIONS
+---------------------
+
+[ ] P01  Copper beneath L1 and other large SMD parts
+    Altium label PUIXOUEZ    X 1640    Y 2480
+    Original  "remove polygon under inductance or any other large footprint smd componenet"
+    Review    Check the regulator layout guidance and return paths. Identify where
+              copper should be excluded, repour both layers and inspect the
+              result.
+
+[ ] P02  AC current measurement
+    Altium label WWXIFMFX    X 710    Y 415
+    Original  "Wrong design.voltage is ac.first convert to dc with shant resistor and cap"
+    Review    Review both CT1 and CT2 signal paths. Confirm the required
+              measurement, ADC input limits and waveform before choosing
+              rectification or another conditioning method. Record the verified
+              transfer curve.
+
+[ ] P03  Reported sparking at 1206 resistors
+    Altium label DZKOQULC    X 685    Y 160
+    Original  "Use throughhole resistors for this section.1206 sparks under voltage"
+    Review    Identify the affected positions on the prototype. Review working
+              voltage, transients, dissipation and spacing. A larger package alone
+              does not establish safety. Keep the board unpowered pending a
+              qualified review.
+
+[ ] P04  Display inverted and too low in the enclosure
+    Altium label LERXPTUU    X 340    Y 1390
+    Original  "7segment is upside down in pcb and with Screw Hole Mismach it is lower than it should be in display part of casing"
+    Review    Check disp1 orientation, pin 1 and digit order. With the PCB on the
+              intended mounting posts, verify that all four digits and decimal
+              points align with the window.
+
+[ ] P05  Mounting holes miss the enclosure posts
+    Altium label WQMTXIWE    X 45    Y 2460
+    Original  "Holes dont mach the screw parts in the casing"
+    Review    Measure the post centres from a common datum and compare them with
+              HS1–HS4. Verify that all screws seat without bending the PCB.
+              Recheck the display fit.
+
+[ ] P06  IDC socket orientation and footprint
+    Altium label ILVOBIGT    X 2055    Y 1100
+    Original  "fix footprint for idc.it should indicate socket possiotion regarding the hole in socket"
+    Review    Check h_stmSW1 against the actual keyed plug and socket. Mark the
+              notch and pin 1 clearly on the overlay and verify cable orientation
+              and pin numbering.
+
+[ ] P07  Overlapping component bodies
+    Altium label IXBSMRYO    X 2035    Y 925
+    Original  "also other parts area not adjusted correctly because they overlap with eachother."
+    Review    Identify the colliding parts using their actual body dimensions.
+              Verify clearance for heat sinks, connectors, wiring and assembly
+              tools. Record the affected designators.
+
+[ ] P08  Capacitor footprint and polarity
+    Altium label YTHGNZXX    X 1035    Y 705
+    Original  "this cap shall be corrected in footprint and schematic ansd shall match polarity in between"
+    Review    Identify the capacitor on the prototype first. The note does not
+              name its designator. Compare the fitted part, polarity if
+              applicable, symbol pin numbers, pad numbers and overlay markings.
+
+[ ] P09  Connector retention
+    Altium label WMUUKGUQ    X 1910    Y 580
+    Original  "use better connnectors that fix better on board.specially the screww ones"
+    Review    Check screw-terminal pitch, hole size, housing support and cable
+              access against the physical samples. Verify that terminal tightening
+              does not loosen the connector or stress its solder joints.
+
+[ ] P10  Polygon-to-trace spacing
+    Altium label BSEXHYAE    X 2285    Y 1285
+    Original  "clearence betweeen polygun and traces shall be mush higher"
+    Review    Review spacing by voltage domain, especially around mains and logic
+              boundaries. Verify actual clearances and creepage after repouring.
+              The saved 0.200 mm general gap is not a mains safety rating.
+
+[ ] P11  Board size and assembly access
+    Altium label WPUSTNIZ    X 2750    Y 2335
+    Original  "Increase PCB size for proper pcb layout especially when installing parts.also proper ac handeling like using big dip resistors vor ac. also parts are all tightend togter"
+    Review    Reconcile the 101 × 136 mm board shape with the shorter Mechanical 1
+              rectangle and the enclosure. Evaluate a larger board and larger AC
+              resistor footprints. Confirm assembly access and mounting fit before
+              freezing the outline.
+
+OTHER SCHEMATIC REMINDERS
+-------------------------
+
+[ ] S01  MCU decoupling placement
+    Altium label GYNXSHIP    X 1975    Y 2030
+    Original  "Must be placed near coressponding stm pin"
+    Review    Check C12, C14 and C15 against their corresponding IC1 supply pins
+              and inspect the length of each return loop.
+
+[ ] S02  Line monitor intent
+    Altium label NOUUHZIT    X 615    Y 1665
+    Original  "Serves Both as ZeroCross and Main Power Check"
+    Review    The zero cross net ends at OPT1 and R14. Confirm the intended MCU
+              connection before relying on firmware for timing or mains presence.
+
+COMPONENT COMMENTS
+------------------
+
+[ ] C01  r12 and r13
+    Original  "78.7K replace with 90.0k" (on both parts)
+    Review    Confirm the intended values and voltage ratings for the OPT1 input
+              network. Resolve both comments before preparing a bill of materials.
+
+[ ] C02  J1 and J2
+    Original  "pass through CT1" (on both parts)
+    Review    Check the physical paths through the transformers. J1 belongs to the
+              floor channel and J2 to the lamp channel. Both comments currently
+              name CT1. Confirm before changing either label.
+
+SEPARATE ELECTRICAL REVIEW
+--------------------------
+See "Open hardware issues" in Documentation/Circuit-Review.md for additional
+findings, including the OPT2 and OPT3 cathode connections, the conflicting R4
+values and the mains potential at C21. Those findings came from circuit review
+and are separate from the prototype annotations above.
