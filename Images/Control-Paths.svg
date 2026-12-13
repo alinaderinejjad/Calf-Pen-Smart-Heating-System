@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 530" width="1200" height="530" role="img" aria-labelledby="title desc">
+  <title id="title">Calf pen heating control paths</title>
+  <desc id="desc">The floor and ambient probes connect to PA6 and PA7. PB8 and PA3 are the intended commands to two separate TRIAC stages. CT1 and CT2 return current signals to PA0 and PA1. The control paths need hardware review.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#55dbc3"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#ffb365"/></marker>
+    <style>
+      text { font: 19px "Liberation Sans", Arial, sans-serif; fill: #d3e2eb }
+      .head { font-size: 25px; font-weight: bold; fill: #ffffff }
+      .label { font: bold 16px "Liberation Mono", monospace; letter-spacing: 1.6px; fill: #8fabbc }
+      .sensor { fill: #55dbc3 }
+      .heat { fill: #ffb365 }
+      .trace { fill:none; stroke-width:3; stroke:#55dbc3; marker-end:url(#a) }
+      .cmd { fill:none; stroke-width:3; stroke:#ffb365; marker-end:url(#b) }
+      .icon { fill:none; stroke:#ffb365; stroke-width:3.5; stroke-linecap:round; stroke-linejoin:round }
+      .panel { fill:#19384c; stroke:#305167; stroke-width:1.5 }
+    </style>
+  </defs>
+  <rect width="1200" height="530" rx="16" fill="#102739"/>
+  <text x="40" y="50" class="label">01   /   TEMPERATURE</text>
+  <text x="396" y="50" class="label">02   /   CONTROLLER</text>
+  <text x="825" y="50" class="label">03   /   HEAT OUTPUTS</text>
+  <path d="M40 70H1160M40 458H1160" stroke="#436074"/>
+  <rect x="396" y="100" width="290" height="326" rx="10" class="panel"/>
+  <path d="M396 262H686" stroke="#436074"/>
+  <g text-anchor="middle">
+    <text x="541" y="229" class="head">STM32F030C8T6</text>
+    <text x="541" y="304">IC1   /   3.3 V logic</text>
+  </g>
+  <text x="417" y="156" class="sensor">PA6</text><text x="417" y="332" class="sensor">PA7</text>
+  <text x="620" y="156" class="heat">PB8</text><text x="620" y="332" class="heat">PA3</text>
+  <text x="620" y="196" class="sensor">PA0</text><text x="620" y="372" class="sensor">PA1</text>
+  <g stroke="#55dbc3" stroke-width="3.5" fill="none" stroke-linecap="round">
+    <path id="probe" d="M57 177V135a8 8 0 0 1 16 0v42a15 15 0 1 1-16 0M65 152v38M85 139h10M85 151h7M85 163h10"/>
+    <path d="M57 353V311a8 8 0 0 1 16 0v42a15 15 0 1 1-16 0M65 328v38M85 315h10M85 327h7M85 339h10"/>
+  </g>
+  <text class="head" x="120" y="157">Floor probe</text><text x="120" y="190">R37 · C16</text>
+  <text class="head" x="120" y="333">Ambient probe</text><text x="120" y="366">R39 · C24</text>
+  <path class="trace" d="M305 149H387"/><path class="trace" d="M305 325H387"/>
+  <rect x="825" y="100" width="335" height="150" rx="10" class="panel"/>
+  <rect x="825" y="276" width="335" height="150" rx="10" class="panel"/>
+  <path class="cmd" d="M686 149H817"/><path class="cmd" d="M686 325H817"/>
+  <path class="trace" d="M825 189H695"/><path class="trace" d="M825 365H695"/>
+  <g text-anchor="middle">
+    <text class="sensor" x="755" y="218">CT1</text><text class="sensor" x="755" y="394">CT2</text>
+  </g>
+  <text class="head" x="846" y="145">Floor element</text>
+  <text x="846" y="180">OPT2 · Tri1 · K3</text><text x="846" y="213">Under the calf</text>
+  <text class="head" x="846" y="321">Infrared lamp</text>
+  <text x="846" y="356">OPT3 · Tri2 · K4</text><text x="846" y="389">Above the calf</text>
+  <g class="icon">
+    <path d="M1062 182h70v14h-70zM1075 170c11-12-9-17 1-31m20 31c11-12-9-17 1-31m20 31c11-12-9-17 1-31M1097 303v16m-31 31q31-65 62 0zM1087 350a10 10 0 0 0 20 0M1070 366l-8 17m35-9v17m27-25 8 17"/>
+  </g>
+  <path class="cmd" d="M40 493h42"/><text x="98" y="500">Intended command</text>
+  <path class="trace" d="M310 493h42"/><text x="368" y="500">Sensor or current feedback</text>
+  <text class="label" text-anchor="end" x="1160" y="499">FUNCTIONAL VIEW   /   DESIGN REVIEW</text>
+</svg>

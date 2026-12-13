@@ -1,0 +1,24 @@
+# Altium local history, previews, workspace state and recovery files
+History/
+__Previews/
+Project Logs for */
+Project Outputs for */
+*.PrjPcbStructure
+*.PrjPcbVariants.bak
+*.PrjPcb.~*
+*.SchDocPreview
+*.PcbDocPreview
+*.$$$*
+*.bak
+*.log
+*.LOG
+*.Lck
+*.lck
+*.DsnWrk
+*.DsnWrkStructure
+*.drc
+*.DRC
+Design Rule Check*.html
+*.rar
+Thumbs.db
+.DS_Store
